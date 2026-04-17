@@ -1,0 +1,111 @@
+---
+title: Changelog
+description: Track the latest updates, improvements, and new features released in Research Hub.
+---
+
+## Recent Updates
+
+Stay informed about Research Hub's evolution. You receive notifications for major releases directly in your dashboard. Review the highlights below to understand new capabilities and required actions.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Added real-time collaboration for project documentation, enabling multiple users to edit simultaneously.
+- Introduced advanced search with filters for tags, authors, and creation dates.
+- New export options including PDF and Markdown bundles for entire projects.
+
+## Improvements
+
+- Enhanced performance of the documentation editor with 40% faster rendering.
+- Improved mobile responsiveness for better access on tablets and phones.
+
+## Bug Fixes
+
+- Fixed issue where page history failed to load after 50+ edits.
+- Resolved authentication errors during session timeouts.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Integrated version control with GitHub sync for seamless backups.
+- Customizable themes and brand colors for personalized documentation spaces.
+
+## Improvements
+
+- Upgraded search algorithm to support fuzzy matching and synonyms.
+- Streamlined sidebar navigation with drag-and-drop reordering.
+
+## Bug Fixes
+
+- Corrected table rendering glitches in preview mode.
+- Patched vulnerability in public link sharing.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+
+## New Features
+
+- Core project organization with folders and nested pages.
+- Rich text editor supporting embeds, code blocks, and diagrams.
+- User roles and permissions for team collaboration.
+
+## Breaking Changes
+
+- Updated API endpoints from `/v0/` to `/v1/` prefix. Update your integrations.
+
+## Initial Setup Notes
+
+- First-time users complete onboarding wizard for optimal configuration.
+
+</Update>
+
+## Upcoming Features
+
+Exciting enhancements are in development. Preview what's coming next to plan your workflows.
+
+<Columns cols={2}>
+  <Card title="AI Assistant" icon="zap" href="/guides/ai-features">
+    Generate summaries and suggest content structure automatically.
+  </Card>
+  <Card title="Analytics Dashboard" icon="bar-chart-3" href="/guides/analytics">
+    Track page views, engagement, and contributor activity.
+  </Card>
+  <Card title="Webhook Integrations" icon="plug" href="/configuration/webhooks">
+    Connect with Slack, Discord, and custom endpoints.
+  </Card>
+  <Card title="Offline Mode" icon="wifi-off" href="/guides/offline">
+    Edit documentation without internet connectivity.
+  </Card>
+</Columns>
+
+## Migration Guide
+
+Follow these steps to upgrade smoothly, especially for breaking changes.
+
+<Steps>
+  <Step title="Backup Your Data" icon="database">
+    Export all projects via the settings panel to prevent data loss.
+  </Step>
+  <Step title="Update Integrations" icon="settings">
+    Review API endpoints and replace `/v0/` with `/v1/`.
+  </Step>
+  <Step title="Test Collaboration" icon="users">
+    Verify real-time editing in a test project.
+  </Step>
+  <Step title="Enable New Features" icon="check-circle">
+    Toggle advanced search and themes in project settings.
+  </Step>
+</Steps>
+
+<Expandable title="Detailed Migration Notes" default-open="false">
+  For v1.2.0, clear browser cache after upgrade. Custom CSS users update selectors from `.doc-page` to `.rh-page`.
+</Expandable>
+
+<Callout kind="tip">
+  Check your dashboard notifications for release alerts. Subscribe to RSS feed at `https://docs.example.com/changelog.xml` for instant updates.
+</Callout>

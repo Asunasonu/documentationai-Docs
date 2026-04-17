@@ -1,0 +1,129 @@
+---
+title: Core Features
+description: Explore the essential tools in Research Hub that enable seamless documentation management and collaboration.
+---
+
+## Overview
+
+Research Hub provides powerful tools to create, organize, and maintain your project documentation. You streamline workflows with intuitive document editing, hierarchical folder structures, advanced search with tags, and robust version history. These features ensure your team stays aligned and documentation remains up-to-date.
+
+<Columns cols={2}>
+  <Card title="Document Creation & Editing" icon="edit-3" href="#document-creation">
+    Create rich MDX documents with real-time collaboration and version control.
+  </Card>
+  <Card title="Project Organization" icon="folder" href="#project-organization">
+    Structure your docs using folders and workspaces for easy navigation.
+  </Card>
+  <Card title="Search & Tagging" icon="search" href="#search-tagging">
+    Quickly find content with full-text search and customizable tags.
+  </Card>
+  <Card title="Version History" icon="git-branch" href="#version-history">
+    Track changes, compare revisions, and restore previous versions effortlessly.
+  </Card>
+</Columns>
+
+<Callout kind="info">
+  All features integrate seamlessly, allowing you to focus on content rather than management.
+</Callout>
+
+## Document Creation and Editing
+
+You create new documents directly from the dashboard or within a project folder. Research Hub supports MDX format for interactive components like tabs and code blocks.
+
+<Steps>
+  <Step title="Create a New Document" icon="plus">
+    Navigate to your project and click `New Document`. Choose a template or start blank.
+  </Step>
+  <Step title="Edit with Live Preview" icon="edit-3">
+    Use the split-view editor. Changes appear in real-time preview.
+  </Step>
+  <Step title="Collaborate in Real-Time" icon="users">
+    Invite team members. See cursors and resolve conflicts automatically.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="Markdown,MDX">
+  ```markdown
+  # My First Doc
+
+  Welcome to Research Hub.
+  ```
+  ```jsx
+  ## Interactive Example
+
+  <Callout kind="tip">This is MDX!</Callout>
+  ```
+</CodeGroup>
+
+## Project Organization and Folders
+
+Organize documents into nested folders and projects. You assign permissions at the folder level for secure collaboration.
+
+<Tabs>
+  <Tab title="Folder Structure" icon="folder">
+    Create folders like `docs/guides/` and `docs/api/`. Drag-and-drop to rearrange.
+  </Tab>
+  <Tab title="Workspaces" icon="layers">
+    Group projects into workspaces for teams. Switch contexts quickly.
+  </Tab>
+</Tabs>
+
+| Feature          | Description                          | Use Case                  |
+|------------------|--------------------------------------|---------------------------|
+| Folders          | Nested organization                 | API docs, user guides    |
+| Workspaces       | Multi-project isolation             | Client projects          |
+| Permissions      | Role-based access                   | Internal vs. public docs |
+
+## Search Functionality and Tagging
+
+You search across all documents with full-text indexing. Add tags for filtering.
+
+<Expandable title="Advanced Tagging Example" default-open="true">
+  Apply tags like `api`, `v1.2`, or `internal`. Search with `tag:api status:active`.
+
+  ```javascript
+  // Example tag metadata in document frontmatter
+  ---
+  tags: ["api", "feature", "v1.2"]
+  ---
+  ```
+</Expandable>
+
+<Callout kind="tip">
+  Combine search with tags for precise results, e.g., `query "authentication" tag:guide`.
+</Callout>
+
+## Version History and Revisions
+
+Every edit creates a revision. You view diffs, revert changes, or branch for experiments.
+
+```mermaid
+graph TD
+    A[New Edit] --> B[Auto-Save Revision]
+    B --> C[View History]
+    C --> D[Compare/Revert]
+    D --> E[Restore Version]
+```
+
+<Steps>
+  <Step title="Access History" icon="clock">
+    Click the history icon on any document.
+  </Step>
+  <Step title="Compare Revisions" icon="git-compare">
+    Select two versions to see side-by-side diffs.
+  </Step>
+  <Step title="Restore or Branch" icon="git-branch">
+    Revert or create a new branch from any point.
+  </Step>
+</Steps>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="book-open" href="/quickstart">
+    Set up your first project in minutes.
+  </Card>
+  <Card title="Advanced Collaboration" icon="users" href="/collaboration">
+    Dive into team workflows and permissions.
+  </Card>
+</Columns>

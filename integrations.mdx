@@ -1,0 +1,168 @@
+---
+title: Integrations and Extensions
+description: Learn how to connect Research Hub with external tools to enhance your workflow and documentation processes.
+---
+
+## Overview
+
+Research Hub supports seamless integrations with popular third-party services, webhooks for automation, document exports, and a robust API for custom solutions. You can extend your documentation workflows by connecting tools like Slack, GitHub, and Google Drive. Start with pre-built integrations or build your own using webhooks and the API.
+
+<Callout kind="info">
+  Enable integrations in your project settings at `https://dashboard.example.com/projects/{projectId}/integrations`.
+</Callout>
+
+## Popular Integrations
+
+Connect Research Hub to your favorite tools using OAuth or API keys. Choose from these ready-to-use integrations.
+
+<Columns cols={3}>
+  <Card title="Slack" icon="message-circle" href="https://slack.com">
+    Receive notifications for document updates, comments, and approvals directly in your Slack channels.
+  </Card>
+  <Card title="GitHub" icon="github" href="https://github.com">
+    Sync documentation with repositories for version control and automated PR reviews.
+  </Card>
+  <Card title="Google Drive" icon="file-text" href="https://drive.google.com">
+    Export and import documents between Research Hub and Google Drive folders.
+  </Card>
+</Columns>
+
+## Webhook Configurations
+
+Set up webhooks to trigger actions in external services when events occur in Research Hub, such as document creation or updates.
+
+<Steps>
+  <Step title="Create Webhook" icon="plus">
+    Navigate to project settings > Integrations > Webhooks. Click "New Webhook".
+  </Step>
+  <Step title="Configure Events" icon="zap">
+    Select events like `document.created` or `comment.added`. Enter your endpoint URL, such as `https://your-webhook-url.com/webhook`.
+  </Step>
+  <Step title="Add Secret" icon="lock">
+    Generate a signing secret for payload verification. Test the webhook with the "Send Test" button.
+  </Step>
+</Steps>
+
+Here is a sample webhook payload:
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  {
+    "event": "document.created",
+    "projectId": "proj_123abc",
+    "documentId": "doc_456def",
+    "timestamp": "2024-01-15T10:30:00Z",
+    "data": {
+      "title": "New Research Paper",
+      "url": "https://dashboard.example.com/projects/proj_123abc/documents/doc_456def"
+    }
+  }
+  ```
+  ```python
+  {
+    "event": "document.created",
+    "projectId": "proj_123abc",
+    "documentId": "doc_456def",
+    "timestamp": "2024-01-15T10:30:00Z",
+    "data": {
+      "title": "New Research Paper",
+      "url": "https://dashboard.example.com/projects/proj_123abc/documents/doc_456def"
+    }
+  }
+  ```
+</CodeGroup>
+
+Verify incoming webhooks using the `X-Researchhub-Signature` header with HMAC SHA-256 and your secret.
+
+## Exporting Documents
+
+Export your Research Hub documents to various formats for sharing or archiving.
+
+<Tabs>
+  <Tab title="PDF" icon="file-text">
+    Use the export button in the document editor. Supports custom headers, footers, and branding.
+
+````bash
+curl -X POST "https://api.example.com/v1/documents/{documentId}/export" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"format": "pdf"}'
+````
+  </Tab>
+  <Tab title="Markdown" icon="file">
+    Ideal for GitHub or static site generators. Includes frontmatter and images.
+
+````bash
+curl -X POST "https://api.example.com/v1/documents/{documentId}/export" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -d '{"format": "markdown"}'
+````
+  </Tab>
+  <Tab title="HTML" icon="globe">
+    Fully styled export with CSS for web embedding.
+
+````bash
+curl -X POST "https://api.example.com/v1/documents/{documentId}/export" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -d '{"format": "html"}'
+````
+  </Tab>
+</Tabs>
+
+## Custom Integrations via API
+
+Build advanced integrations using Research Hub's REST API at `https://api.example.com/v1`.
+
+<Request tabs="JavaScript,cURL" show-lines="true">
+  ```javascript
+  const response = await fetch('https://api.example.com/v1/documents', {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      title: 'New Document',
+      content: '# Hello World',
+      projectId: 'proj_123abc'
+    })
+  });
+  ```
+  ```bash
+  curl -X POST "https://api.example.com/v1/documents" \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{
+      "title": "New Document",
+      "content": "# Hello World",
+      "projectId": "proj_123abc"
+    }'
+  ```
+</Request>
+
+<Response tabs="201">
+  ```json
+  {
+    "id": "doc_789ghi",
+    "title": "New Document",
+    "url": "https://dashboard.example.com/projects/proj_123abc/documents/doc_789ghi",
+    "createdAt": "2024-01-15T10:30:00Z"
+  }
+  ```
+</Response>
+
+<ParamField path="projectId" param-type="string" required="true">
+  Your Research Hub project identifier.
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer token obtained from dashboard settings.
+</ParamField>
+
+<Expandable title="Advanced API Features" default-open="false">
+  Explore rate limits (1000 req/min) and pagination using `?page=1&limit=50`.
+</Expandable>
+
+<Callout kind="tip">
+  For production use, implement retry logic with exponential backoff for API calls.
+</Callout>

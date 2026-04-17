@@ -1,0 +1,174 @@
+---
+title: Quickstart Guide
+description: Get up and running with Research Hub by setting up your account and creating your first documentation space in just a few minutes.
+---
+
+## Prerequisites
+
+Before you begin, ensure you have:
+
+- A modern web browser like Chrome, Firefox, or Safari
+- An email address for account verification
+- Optional: A GitHub account for advanced integrations
+
+<Callout kind="info">
+  No credit card or payment information is required to get started.
+</Callout>
+
+## Step 1: Sign Up and Log In
+
+Follow these steps to create your Research Hub account.
+
+<Steps>
+  <Step title="Visit the Dashboard" icon="monitor">
+    Open your browser and navigate to `https://app.researchhub.com`.
+
+    Click the **Sign Up** button in the top right corner.
+  </Step>
+
+  <Step title="Create Account" icon="user-plus">
+    Enter your email address, create a strong password, and provide your full name.
+
+    Click **Create Account** and check your email for the verification link.
+  </Step>
+
+  <Step title="Verify and Log In" icon="check-circle">
+    Click the verification link in your email.
+
+    Return to the dashboard, enter your credentials, and log in. You'll land on the main workspace.
+  </Step>
+</Steps>
+
+## Step 2: Create a New Documentation Space
+
+Documentation spaces organize your project docs.
+
+<Steps>
+  <Step title="New Space" icon="plus">
+    From the dashboard, click **New Space** or the `+` icon next to **Spaces** in the sidebar.
+  </Step>
+
+  <Step title="Configure Space" icon="settings">
+    Enter a name like `My Project Docs`, add a description, and select visibility (public or private).
+
+    Click **Create Space**.
+  </Step>
+
+  <Step title="Enter Space" icon="arrow-right">
+    Your new space opens. Notice the sidebar with **Pages**, **Settings**, and **Members**.
+  </Step>
+</Steps>
+
+## Step 3: Add and Organize Documents
+
+Add your first pages to the space.
+
+<Tabs>
+  <Tab title="Create New Page" icon="file-plus">
+
+    <Steps>
+      <Step title="Add Page">
+        In your space, click **New Page** in the sidebar.
+      </Step>
+      <Step title="Edit Content">
+        Use the editor to add a title and markdown content. Here's a sample:
+
+````mdx
+# Welcome to My Docs
+
+This is your first page!
+````
+
+      </Step>
+      <Step title="Publish">
+        Click **Publish** to make it live.
+      </Step>
+    </Steps>
+
+  </Tab>
+
+  <Tab title="Upload File" icon="upload">
+
+    Drag and drop a markdown file (`.md` or `.mdx`) into the space, or use the **Upload** button.
+
+    Organize by dragging pages in the sidebar to create folders or reorder.
+
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Use folders in the sidebar to group related documents, like `guides/`, `api/`, and `changelog/`.
+</Callout>
+
+## Basic Interface Tour
+
+Get familiar with key areas.
+
+<Columns cols={2}>
+  <Card title="Sidebar Navigation" icon="menu" href="#sidebar">
+    Access spaces, pages, settings, and search. Pin frequently used spaces at the top.
+  </Card>
+
+  <Card title="Editor" icon="edit-3" href="#editor">
+    Real-time markdown/MDX editor with live preview, syntax highlighting, and version history.
+  </Card>
+
+  <Card title="Preview Pane" icon="eye" href="#preview">
+    Split view shows rendered docs. Toggle full-screen preview for sharing.
+  </Card>
+
+  <Card title="Publish & Share" icon="share-2" href="#publish">
+    One-click publish deploys to a custom URL like `https://docs.researchhub.com/my-project`.
+  </Card>
+</Columns>
+
+## Sample Page Content
+
+Create engaging docs with components. Here's multi-language setup code:
+
+<CodeGroup tabs="JavaScript,Python">
+```javascript
+// Install via npm
+npm install research-hub-sdk
+
+// Initialize
+import { ResearchHub } from 'research-hub-sdk';
+const hub = new ResearchHub({ apiKey: 'YOUR_API_KEY' });
+```
+```python
+# Install via pip
+pip install researchhub
+
+# Initialize
+from researchhub import ResearchHub
+hub = ResearchHub(api_key='YOUR_API_KEY')
+```
+</CodeGroup>
+
+## Next Steps
+
+<Columns cols={3}>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your spaces with teams and permissions.
+  </Card>
+
+  <Card title="Advanced Editing" icon="code" href="/guides">
+    Master MDX components and custom themes.
+  </Card>
+
+  <Card title="Integrations" icon="plug" href="/configuration">
+    Connect GitHub, Slack, and webhooks.
+  </Card>
+</Columns>
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+
+- **Login fails?** Check spam for verification email or reset password.
+- **Pages not saving?** Ensure browser allows local storage.
+- **Slow preview?** Clear cache or try incognito mode.
+
+</Expandable>
+
+<Callout kind="success">
+  Congratulations! You've set up Research Hub. Customize your space and invite collaborators.
+</Callout>
